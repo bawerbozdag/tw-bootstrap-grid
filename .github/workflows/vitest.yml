@@ -10,8 +10,13 @@ on:
 
 jobs:
     test-v3:
-        name: Run Tailwind v3 Tests
+        name: Run Tailwind v3 Tests (Node ${{ matrix.node }})
         runs-on: ubuntu-22.04
+
+        strategy:
+            fail-fast: false
+            matrix:
+                node: [22, 24, 26]
 
         steps:
             - name: Checkout repo
@@ -20,7 +25,7 @@ jobs:
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: 20
+                  node-version: ${{ matrix.node }}
                   cache: "npm"
                   cache-dependency-path: "package-lock.json"
 
@@ -35,8 +40,13 @@ jobs:
               run: npm test
 
     test-v4:
-        name: Run Tailwind v4 Tests
+        name: Run Tailwind v4 Tests (Node ${{ matrix.node }})
         runs-on: ubuntu-22.04
+
+        strategy:
+            fail-fast: false
+            matrix:
+                node: [22, 24, 26]
 
         steps:
             - name: Checkout repo
@@ -45,7 +55,7 @@ jobs:
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: 20
+                  node-version: ${{ matrix.node }}
                   cache: "npm"
                   cache-dependency-path: "package-lock.json"
 

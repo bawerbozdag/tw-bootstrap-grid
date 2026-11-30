@@ -28,7 +28,7 @@ jobs:
             # Vite 8 needs Node 20.19+ or 22.12+
             - uses: actions/setup-node@v4
               with:
-                  node-version: "22"
+                  node-version: "^26.13.0"
                   cache: "npm"
                   cache-dependency-path: "demo/package-lock.json"
 
