@@ -3,7 +3,7 @@ import { defineConfig } from "tsup";
 export default defineConfig({
     entry: ["src/index.ts"],
     format: ["esm", "cjs"],
-    minify: true, // remove comments and gaps
+    minify: false, // npm packages should ship readable code (Socket flags minified code)
     dts: true, // generates types file
     clean: true,
     sourcemap: false,
