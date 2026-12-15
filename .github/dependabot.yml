@@ -107,3 +107,20 @@ updates:
               update-types:
                   - "minor"
                   - "patch"
+
+    - package-ecosystem: "github-actions"
+      directory: "/"
+      schedule:
+          interval: "weekly"
+      commit-message:
+          prefix: "depbot(actions): "
+      reviewers:
+          - "bawerbozdag"
+      assignees:
+          - "bawerbozdag"
+      labels:
+          - "dependencies"
+      groups:
+          actions:
+              patterns:
+                  - "*"

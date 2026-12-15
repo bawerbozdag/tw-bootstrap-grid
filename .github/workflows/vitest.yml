@@ -8,6 +8,9 @@ on:
         paths:
             - "**"
 
+permissions:
+    contents: read
+
 jobs:
     test-v3:
         name: Run Tailwind v3 Tests (Node ${{ matrix.node }})

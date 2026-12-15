@@ -5,9 +5,20 @@ on:
         branches:
             - master
 
+permissions:
+    contents: read
+
 jobs:
     release:
         runs-on: ubuntu-22.04
+
+        # semantic-release needs to push the changelog commit/tag, comment on
+        # issues/PRs, and id-token lets npm sign a provenance attestation
+        permissions:
+            contents: write
+            issues: write
+            pull-requests: write
+            id-token: write
 
         steps:
             - name: Checkout code
@@ -31,4 +42,5 @@ jobs:
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+                  NPM_CONFIG_PROVENANCE: "true"
               run: npx semantic-release
