@@ -4,6 +4,7 @@ import { describe } from "vitest";
 import testCol from "./tests/col.test";
 import testContainer from "./tests/container.test";
 import testContainerWithOptions from "./tests/container-with-options.test";
+import testGeneratorOptions from "./tests/generator-options.test";
 import testGutter from "./tests/gutter.test";
 import testOffset from "./tests/offset.test";
 import testRow from "./tests/row.test";
@@ -40,4 +41,8 @@ describe("Row utilities with options (Tailwind v3)", () => {
 
 describe("Row cols utilities (Tailwind v3)", () => {
     testRowCols(runTailwind);
+});
+
+describe("Generator options (Tailwind v3)", () => {
+    testGeneratorOptions(runTailwind);
 });

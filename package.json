@@ -55,7 +55,7 @@
     "scripts": {
         "build": "tsup",
         "prepare": "npm run build",
-        "typecheck": "tsc --noEmit",
+        "typecheck": "tsc --noEmit && tsc -p __tests__/tailwind_v3 && tsc -p __tests__/tailwind_v4",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "lint": "eslint src",

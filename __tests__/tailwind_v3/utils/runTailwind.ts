@@ -1,9 +1,8 @@
-import type { IGridOptions } from "../../../src/utils/resolveGutters";
 import postcss from "postcss";
 import tailwindcss from "tailwindcss";
-import plugin from "../../../src";
+import plugin, { type ITwBootstrapGridOptions } from "../../../src";
 
-export const runTailwind = async (html: string, options?: IGridOptions): Promise<string> => {
+export const runTailwind = async (html: string, options?: ITwBootstrapGridOptions): Promise<string> => {
     const result = await postcss([
         tailwindcss({
             content: [{ raw: html, extension: "html" }],

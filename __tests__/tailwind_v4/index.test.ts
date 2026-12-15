@@ -4,6 +4,7 @@ import { describe } from "vitest";
 import testCol from "./tests/col.test";
 import testContainer from "./tests/container.test";
 import testGutter from "./tests/gutter.test";
+import testPluginOptions from "./tests/plugin-options.test";
 import testRow from "./tests/row.test";
 import testOffset from "./tests/offset.test";
 import testRowCols from "./tests/row-col.test";
@@ -30,4 +31,8 @@ describe("Row utilities (Tailwind v4)", () => {
 
 describe("Row cols utilities (Tailwind v4)", () => {
     testRowCols(runTailwind);
+});
+
+describe("Plugin options (Tailwind v4)", () => {
+    testPluginOptions(runTailwind);
 });

@@ -9,7 +9,7 @@ const __dirname = dirname(__filename);
 // eslint-disable-next-line
 const tailwind = (tailwindcss as any).default ?? tailwindcss;
 
-export const runTailwind = async (html: string): Promise<string> => {
+export const runTailwind = async (html: string, pluginBlock = ";"): Promise<string> => {
     const pluginPath = resolve(__dirname, "../../../src/index").replace(/\\/g, "/");
 
     const result = await postcss([
@@ -26,7 +26,7 @@ export const runTailwind = async (html: string): Promise<string> => {
         @tailwind base; 
         @tailwind components; 
         @tailwind utilities; 
-        @plugin "${pluginPath}"; 
+        @plugin "${pluginPath}" ${pluginBlock}
         `,
         {
             from: resolve(__dirname, "test.css"),

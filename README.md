@@ -113,7 +113,7 @@ export default {
 
 Values are resolved in this order: **specific option → `gutters` → default**.
 
-On Tailwind v4 you can't pass these options through `@plugin`, so use CSS variables instead. They are read at runtime, so you can also override them on any element to change the gutters for just that section (`:root` works as well as `@theme`):
+On Tailwind v4 the `gutters` objects can't be passed through `@plugin` (it only accepts a flat list of declarations), so use CSS variables instead. Simple flags still work: `@plugin "tw-bootstrap-grid" { generateContainers: false; }`. The CSS variables are read at runtime, so you can also override them on any element to change the gutters for just that section (`:root` works as well as `@theme`):
 
 ```css
 @theme {
