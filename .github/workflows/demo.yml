@@ -23,10 +23,10 @@ jobs:
                 working-directory: demo
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
 
             # Vite 8 needs Node 20.19+ or 22.12+
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v7
               with:
                   node-version: "^26.13.0"
                   cache: "npm"
